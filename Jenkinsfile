@@ -1,11 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK17'
-        maven 'Maven3'
-    }
-
     stages {
         stage('Checkout') {
             steps {
@@ -18,7 +13,7 @@ pipeline {
         stage('Clean') {
             steps {
                 dir('backend') {
-                    bat 'mvn clean'
+                    sh 'mvn clean'
                 }
             }
         }
@@ -26,7 +21,7 @@ pipeline {
         stage('Compile') {
             steps {
                 dir('backend') {
-                    bat 'mvn compile'
+                    sh 'mvn compile'
                 }
             }
         }
@@ -34,7 +29,7 @@ pipeline {
         stage('Unit Tests') {
             steps {
                 dir('backend') {
-                    bat 'mvn test'
+                    sh 'mvn test'
                 }
             }
             post {
@@ -47,7 +42,7 @@ pipeline {
         stage('Package JAR') {
             steps {
                 dir('backend') {
-                    bat 'mvn package -DskipTests'
+                    sh 'mvn package -DskipTests'
                 }
             }
             post {
